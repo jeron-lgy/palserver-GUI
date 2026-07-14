@@ -1,29 +1,22 @@
 import { useEffect, useState } from 'react';
 import Channels from '../../../../main/ipcs/channels';
 import useIsRunningServers from '../../../redux/isRunningServers/useIsRunningServers';
+import normalizeOnlinePlayers, {
+  OnlinePlayer,
+  RawOnlinePlayer,
+} from './normalizeOnlinePlayers';
 
 const useServerOnlinePlayers = (serverId: string) => {
   const { includeRunningServers } = useIsRunningServers();
 
-  const [players, setPlayers] = useState<
-    {
-      name: string;
-      playerId: string;
-      userId: string;
-      ip: string;
-      ping: number;
-      location_x: number;
-      location_y: number;
-      level: number;
-    }[]
-  >([]);
+  const [players, setPlayers] = useState<OnlinePlayer[]>([]);
 
   useEffect(() => {
     const i = setInterval(() => {
       window.electron.ipcRenderer
         .invoke(Channels.sendRestAPI, serverId, '/players')
-        .then((data: any) => {
-          setPlayers(data?.players);
+        .then((data: { players?: RawOnlinePlayer[] }) => {
+          setPlayers(normalizeOnlinePlayers(data?.players));
         })
         .catch((error) => {});
     }, 1000);
