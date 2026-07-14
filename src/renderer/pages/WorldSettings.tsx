@@ -4,6 +4,7 @@ import useTranslation from '../hooks/translation/useTranslation';
 import { MdEditDocument } from 'react-icons/md';
 import _, { isEmpty, map, pickBy } from 'lodash';
 import {
+  AdvancedSettingsOptionsKey,
   BuildSettingsOptionsKey,
   DropSettingsOptionsKey,
   GuildSettingsOptionsKey,
@@ -121,6 +122,12 @@ export default function WorldSettings() {
                 {/* 其他設定 */}
                 {t('OthersSettings')}
               </Tabs.Trigger>
+              <Tabs.Trigger
+                value="advanced"
+                style={{ color: 'white', fontWeight: 500 }}
+              >
+                {t('AdvancedSettings')}
+              </Tabs.Trigger>
             </Tabs.List>
             <div className="py-4">
               <Tabs.Content value="pal">
@@ -213,6 +220,23 @@ export default function WorldSettings() {
                   {map(
                     pickBy(worldSettingsOptions, (v, k) =>
                       OthersSettingsOptionsKey.includes(k),
+                    ),
+                    (v, k) => (
+                      <WorldSettingsItem
+                        key={k}
+                        id={k}
+                        worldSettings={worldSettings}
+                        setWorldSettings={setWorldSettings}
+                      />
+                    ),
+                  )}
+                </div>
+              </Tabs.Content>
+              <Tabs.Content value="advanced">
+                <div className="flex flex-col justify-center gap-2 p-2">
+                  {map(
+                    pickBy(worldSettingsOptions, (v, k) =>
+                      AdvancedSettingsOptionsKey.includes(k),
                     ),
                     (v, k) => (
                       <WorldSettingsItem

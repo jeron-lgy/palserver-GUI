@@ -3,6 +3,7 @@ import { RootState } from '../store';
 import { isRunningServersAction } from './isRunningServers.action';
 import _ from 'lodash';
 import { RunningServer } from './isRunningServers.types';
+import { useCallback } from 'react';
 
 const useIsRunningServers = () => {
   const dispatch = useDispatch();
@@ -11,35 +12,44 @@ const useIsRunningServers = () => {
     (state) => state.isRunningServers ?? [],
   );
 
-  const addIsRunningServers = (
-    serverId: string,
-    processId: number,
-    queryPort: number,
-  ) => {
-    dispatch(
-      isRunningServersAction(
-        _.unionBy(
-          isRunningServers,
-          [{ serverId, processId, queryPort }],
-          'serverId',
+  const addIsRunningServers = useCallback(
+    (serverId: string, processId: number, queryPort: number) => {
+      dispatch(
+        isRunningServersAction(
+          _.unionBy(
+            isRunningServers,
+            [{ serverId, processId, queryPort }],
+            'serverId',
+          ),
         ),
-      ),
-    );
-  };
+      );
+    },
+    [dispatch, isRunningServers],
+  );
 
-  const removeIsRunningServers = (serverId: string) => {
-    dispatch(
-      isRunningServersAction(
-        isRunningServers.filter((s) => s.serverId !== serverId),
-      ),
-    );
-  };
+  const setIsRunningServers = useCallback(
+    (servers: RunningServer[]) => {
+      dispatch(isRunningServersAction(servers));
+    },
+    [dispatch],
+  );
 
-  const includeRunningServers = (serverId: string) => {
-    return !!isRunningServers.filter(
-      (server) => server.serverId === serverId,
-    )[0];
-  };
+  const removeIsRunningServers = useCallback(
+    (serverId: string) => {
+      dispatch(
+        isRunningServersAction(
+          isRunningServers.filter((s) => s.serverId !== serverId),
+        ),
+      );
+    },
+    [dispatch, isRunningServers],
+  );
+
+  const includeRunningServers = useCallback(
+    (serverId: string) =>
+      isRunningServers.some((server) => server.serverId === serverId),
+    [isRunningServers],
+  );
 
   return {
     isRunningServers,
@@ -48,6 +58,7 @@ const useIsRunningServers = () => {
       (server) => server.processId,
     ),
     addIsRunningServers,
+    setIsRunningServers,
     removeIsRunningServers,
     includeRunningServers,
   };

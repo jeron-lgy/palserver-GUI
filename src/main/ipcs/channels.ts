@@ -19,6 +19,7 @@ const Channels = {
     ERROR: 'exec-start-server:error',
   },
   execShutdownServer: 'exec-shutdown-server',
+  getRunningServers: 'get-running-servers',
   // 伺服器實體
   createServerInstance: 'create-server-instance',
   editServerInstance: 'edit-server-instance',

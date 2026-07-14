@@ -6,9 +6,8 @@ import useLanguage from './useLanguage';
 const useTranslation = () => {
   const { language } = useLanguage();
   return {
-    t: (key: string) => {
-      if (language) return LOCALES[language][key];
-    },
+    t: (key: string) =>
+      (language && LOCALES[language][key]) || LOCALES.en[key] || key,
     language,
   };
 };

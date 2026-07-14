@@ -13,9 +13,26 @@ import ServerManagement from './pages/ServerManagement';
 import useSelectedServerInstance from './redux/selectedServerInstance/useSelectedServerInstance';
 import ModManagement from './pages/ModManagement';
 import EngineNeedInstall from './components/Home/EngineNeedInstall/EngineNeedInstall';
+import { useEffect } from 'react';
+import Channels from '../main/ipcs/channels';
+import useIsRunningServers from './redux/isRunningServers/useIsRunningServers';
+import type { RunningServer } from './redux/isRunningServers/isRunningServers.types';
 
 export default function App() {
   const { selectedServerInstance } = useSelectedServerInstance();
+  const { setIsRunningServers } = useIsRunningServers();
+
+  useEffect(() => {
+    const ipcRenderer = window.electron?.ipcRenderer;
+    if (!ipcRenderer) return;
+
+    ipcRenderer
+      .invoke(Channels.getRunningServers)
+      .then((servers: RunningServer[]) => setIsRunningServers(servers))
+      .catch((error) =>
+        console.error('Failed to restore running server state:', error),
+      );
+  }, [setIsRunningServers]);
 
   return (
     <Router>

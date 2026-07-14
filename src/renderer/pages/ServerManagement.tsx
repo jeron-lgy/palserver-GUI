@@ -113,14 +113,14 @@ export default function ServerManagement() {
               {t('OnlineMap')}
             </Tabs.Trigger>
           )}
-          { serverInfo?.performanceMonitorEnabled && (
-              <Tabs.Trigger
-                value="performance"
-                style={{ color: 'white', fontWeight: 500 }}
-              >
-                {t('PerformanceMonitor')}
-              </Tabs.Trigger>
-            )}
+          {serverInfo?.performanceMonitorEnabled && (
+            <Tabs.Trigger
+              value="performance"
+              style={{ color: 'white', fontWeight: 500 }}
+            >
+              {t('PerformanceMonitor')}
+            </Tabs.Trigger>
+          )}
           <Tabs.Trigger
             value="settings"
             style={{ color: 'white', fontWeight: 500 }}
@@ -132,14 +132,16 @@ export default function ServerManagement() {
       <Display display={managementMode === 'players'}>
         <ServerPlayers />
       </Display>
-      <Display display={managementMode === 'log'}>
-        <ServerLog
-          managementMode={managementMode}
-          onNewLog={(c) => {
-            setNewLogCount(c);
-          }}
-        />
-      </Display>
+      {serverInfo?.LogEnabled && (
+        <Display display={managementMode === 'log'}>
+          <ServerLog
+            managementMode={managementMode}
+            onNewLog={(c) => {
+              setNewLogCount(c);
+            }}
+          />
+        </Display>
+      )}
       <Display display={managementMode === 'map'}>
         <OnlineMap />
       </Display>

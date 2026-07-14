@@ -2,7 +2,7 @@
 import { ipcMain, IpcMainEvent } from 'electron';
 import Channels from '../../channels';
 import path from 'path';
-import { spawn } from 'child_process';
+import { spawn, type SpawnOptions } from 'child_process';
 import { TEMPLATE_PATH, USER_SERVER_INSTANCES_PATH } from '../../../constant';
 import readWorldSettingsini from '../../../services/worldSettings/readWorldSettingsini';
 import fs from 'fs/promises';
@@ -15,6 +15,10 @@ import osu from 'node-os-utils';
 import axios from 'axios';
 import trimWorldSettingsString from '../../../../utils/trimWorldSettingsString';
 import sendCommand from '../../../utils/rcon/sendCommand';
+import {
+  removeRunningServerState,
+  writeRunningServerState,
+} from '../../../services/runningServers/runningServerState';
 
 ipcMain.on(
   Channels.execStartServer,
@@ -191,23 +195,39 @@ const startServer = async (
       : 'Pal/Binaries/Win64/PalServer-Win64-Shipping.exe',
   )}`;
 
-  const palserverStream = spawn(palserver, [
-    `-RCONPort=${worldSettings.RCONPort}`,
-    `-port=${worldSettings.PublicPort}`,
-    `-publicport=${worldSettings.PublicPort}`,
-    `-publicip=${worldSettings.PublicIP}`,
-    `-QueryPort=${queryport}`,
-    serverInfo.openToCommunity ? '-publiclobby' : '',
-    serverInfo.performanceOptimizationEnabled ? '-useperfthreads' : '',
-    serverInfo.performanceOptimizationEnabled ? '-NoAsyncLoadingThread' : '',
-    serverInfo.performanceOptimizationEnabled ? '-UseMultithreadForDS' : '',
-  ]);
+  const spawnOptions: SpawnOptions = useIndependentProcess
+    ? { detached: true, stdio: 'ignore', windowsHide: false }
+    : {};
+
+  const palserverStream = spawn(
+    palserver,
+    [
+      `-RCONPort=${worldSettings.RCONPort}`,
+      `-port=${worldSettings.PublicPort}`,
+      `-publicport=${worldSettings.PublicPort}`,
+      `-publicip=${worldSettings.PublicIP}`,
+      `-QueryPort=${queryport}`,
+      serverInfo.openToCommunity ? '-publiclobby' : '',
+      serverInfo.performanceOptimizationEnabled ? '-useperfthreads' : '',
+      serverInfo.performanceOptimizationEnabled ? '-NoAsyncLoadingThread' : '',
+      serverInfo.performanceOptimizationEnabled ? '-UseMultithreadForDS' : '',
+    ].filter(Boolean),
+    spawnOptions,
+  );
+
+  if (useIndependentProcess) palserverStream.unref();
 
   const processId = palserverStream.pid;
 
   if (typeof processId !== 'number') {
     throw new Error('Palserver process started without a process ID');
   }
+
+  await writeRunningServerState({
+    serverId,
+    processId,
+    queryPort: queryport,
+  });
 
   // ps_tree(processId, (err, children) => {
   //   const childProcessId = children[0].PID;
@@ -223,20 +243,24 @@ const startServer = async (
   });
 
   palserverStream.on('exit', () => {
+    removeRunningServerState(serverId, processId);
     console.log('exit');
     event.reply(Channels.execStartServerReply.EXIT, serverId, processId);
   });
 
   palserverStream.on('close', () => {
+    removeRunningServerState(serverId, processId);
     console.log('close');
     event.reply(Channels.execStartServerReply.EXIT, serverId, processId);
   });
 
   palserverStream.on('disconnect', () => {
+    removeRunningServerState(serverId, processId);
     event.reply(Channels.execStartServerReply.EXIT, serverId, processId);
   });
 
   palserverStream.on('error', (e) => {
+    removeRunningServerState(serverId, processId);
     console.log('error', e);
     event.reply(Channels.execStartServerReply.EXIT, serverId, processId);
   });

@@ -14,7 +14,11 @@ export default async (serverId: string, worldSettingsiniJson: any) => {
     'Pal/Saved/Config/WindowsServer/PalWorldSettings.ini',
   );
 
-  await writeWorldSettingsini(worldSettingsPath, worldSettingsiniJson);
+  const normalizedWorldSettings = { ...worldSettingsiniJson };
+  // Removed in Palworld 1.0. CrossplayPlatforms is the supported replacement.
+  delete normalizedWorldSettings.AllowConnectPlatform;
+
+  await writeWorldSettingsini(worldSettingsPath, normalizedWorldSettings);
   // 退役了
   // convertToWorldOptionsByServerId(serverId);
 };

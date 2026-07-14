@@ -28,6 +28,7 @@ import './utils/alert';
 // server
 import './server/exec/execStartServer';
 import './server/exec/execShutdownServer';
+import './server/exec/getRunningServers';
 
 // log
 import './server/log/getServerLog';

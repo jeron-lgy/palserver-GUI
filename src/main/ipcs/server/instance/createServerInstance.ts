@@ -58,15 +58,15 @@ ipcMain.handle(
       performanceOptimizationEnabled: false,
       performanceMonitorEnabled: false,
       performanceMonitorAnimationEnabled: true,
-      ue4ssEnabled: true,
-      palguardEnabled: true,
+      ue4ssEnabled: false,
+      palguardEnabled: false,
       modManagementEnabled: false,
       AutoRestart: 0,
       CrashRestart: false,
       OverRamRestart: false,
       openToCommunity: false,
       OnlineMapEnabled: false,
-      LogEnabled: true,
+      LogEnabled: false,
       UseIndependentProcess: true,
     };
     fs.writeFile(

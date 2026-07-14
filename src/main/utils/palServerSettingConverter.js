@@ -1,36 +1,64 @@
+const splitTopLevel = (input, delimiter) => {
+  const parts = [];
+  let start = 0;
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+
+  for (let index = 0; index < input.length; index += 1) {
+    const character = input[index];
+
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+
+    if (quote) {
+      if (character === '\\') escaped = true;
+      else if (character === quote) quote = null;
+      continue;
+    }
+
+    if (character === '"' || character === "'") quote = character;
+    else if (character === '(') depth += 1;
+    else if (character === ')') depth = Math.max(0, depth - 1);
+    else if (character === delimiter && depth === 0) {
+      parts.push(input.slice(start, index));
+      start = index + 1;
+    }
+  }
+
+  parts.push(input.slice(start));
+  return parts;
+};
+
+const parseValue = (value) => {
+  if (value === 'True' || value === 'False') return value === 'True';
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value)) {
+    return Number(value);
+  }
+  return value;
+};
+
 const palServerSettingConverter = {
   parse(input) {
-    if (input) {
-      // 移除首尾括號
-      const trimmedInput = input.slice(1, -1);
+    if (!input) return {};
 
-      // 分割每一對屬性和值
-      const pairs = trimmedInput.split(',');
+    const trimmedInput = input.trim();
+    const content =
+      trimmedInput.startsWith('(') && trimmedInput.endsWith(')')
+        ? trimmedInput.slice(1, -1)
+        : trimmedInput;
 
-      // 初始化 JSON 對象
-      const result = {};
+    return splitTopLevel(content, ',').reduce((result, pair) => {
+      const separatorIndex = pair.indexOf('=');
+      if (separatorIndex < 1) return result;
 
-      // 遍歷每一對屬性和值
-      pairs.forEach((pair) => {
-        // 分割屬性和值
-        const [key, value] = pair.split('=');
-
-        // 處理布林值和數字
-        let formattedValue;
-        if (value === 'True' || value === 'False') {
-          formattedValue = value === 'True';
-        } else if (!isNaN(value)) {
-          formattedValue = parseFloat(value);
-        } else {
-          formattedValue = value;
-        }
-
-        // 將屬性和值添加到 JSON 對象
-        result[key.trim()] = formattedValue;
-      });
-
+      const key = pair.slice(0, separatorIndex).trim();
+      const value = pair.slice(separatorIndex + 1).trim();
+      result[key] = parseValue(value);
       return result;
-    }
+    }, {});
   },
   format(inputJson) {
     if (inputJson) {
@@ -38,7 +66,11 @@ const palServerSettingConverter = {
       let result = '(';
 
       // 遍歷 JSON 對象的所有鍵值對
-      Object.entries(inputJson).forEach(([key, value], index, array) => {
+      const entries = Object.entries(inputJson).filter(
+        ([, value]) => typeof value !== 'undefined',
+      );
+
+      entries.forEach(([key, value], index) => {
         // 轉換布爾值的表示
         if (typeof value === 'boolean') {
           value = value ? 'True' : 'False';
@@ -48,7 +80,7 @@ const palServerSettingConverter = {
         result += `${key}=${value}`;
 
         // 如果不是最後一個元素，則添加逗號和空格
-        if (index < array.length - 1) {
+        if (index < entries.length - 1) {
           result += ',';
         }
       });

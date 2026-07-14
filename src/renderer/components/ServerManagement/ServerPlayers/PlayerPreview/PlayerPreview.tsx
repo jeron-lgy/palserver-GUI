@@ -14,6 +14,7 @@ import useAllServerIcons from '../../../../hooks/server/icons/useAllServerIcons'
 import PlayerAvatar from './PlayerAvatar';
 import useServerBanList from '../../../../hooks/server/ban/useServerBanList';
 import { handleCopyToClickboard } from '../../../RightSection/ServerPreview/ServerPreview';
+import useServerInfo from '../../../../hooks/server/info/useServerInfo';
 
 export default function PlayerPreview({
   playerIndex,
@@ -23,6 +24,7 @@ export default function PlayerPreview({
   const { t } = useTranslation();
 
   const { selectedServerInstance } = useSelectedServerInstance();
+  const { serverInfo } = useServerInfo(selectedServerInstance);
 
   const players = useServerOnlinePlayers(selectedServerInstance);
   const player = players[playerIndex] || {};
@@ -44,23 +46,35 @@ export default function PlayerPreview({
 
   const handleKickPlayer = () => {
     window.electron.ipcRenderer.invoke(
-      Channels.sendRCONCommand,
+      Channels.sendRestAPI,
       selectedServerInstance,
-      `KickPlayer ${player.userId}`,
+      '/kick',
+      {
+        method: 'post',
+        body: { userid: player.userId, message: '' },
+      },
     );
   };
   const handleBanPlayer = () => {
     window.electron.ipcRenderer.invoke(
-      Channels.sendRCONCommand,
+      Channels.sendRestAPI,
       selectedServerInstance,
-      `BanPlayer ${player.userId}`,
+      '/ban',
+      {
+        method: 'post',
+        body: { userid: player.userId, message: '' },
+      },
     );
   };
   const handleUnBanPlayer = () => {
     window.electron.ipcRenderer.invoke(
-      Channels.sendRCONCommand,
+      Channels.sendRestAPI,
       selectedServerInstance,
-      `UnBanPlayer ${player.userId}`,
+      '/unban',
+      {
+        method: 'post',
+        body: { userid: player.userId },
+      },
     );
   };
 
@@ -128,11 +142,13 @@ export default function PlayerPreview({
           {/* <IconButton size={'1'} color="gray">
             <MdOutlineMoreVert />
           </IconButton> */}
-          <PlayerMoreAction
-            name={player.name}
-            playerId={player.playerId}
-            steamId={player.userId}
-          />
+          {serverInfo?.palguardEnabled && (
+            <PlayerMoreAction
+              name={player.name}
+              playerId={player.playerId}
+              steamId={player.userId}
+            />
+          )}
         </div>
       </div>
     )

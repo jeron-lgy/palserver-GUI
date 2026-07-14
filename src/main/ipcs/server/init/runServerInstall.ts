@@ -10,13 +10,8 @@ import {
 } from '../../../constant';
 import isASCII from '../../../../utils/isASCII';
 import loadSavedTemplate from '../../../services/templates/loadSaveTemplate';
-import loadUE4SSTemplate from '../../../services/templates/loadUE4SSTemplate';
-import loadPalguardTemplate from '../../../services/templates/loadPalguardTemplate';
 
 ipcMain.on(Channels.runServerInstall, async (event) => {
-
-
-
   if (!isASCII(ENGINE_PATH)) {
     event.reply(Channels.runServerInstallReply.ERROR, {
       errorMessage: 'ASCII',
@@ -41,15 +36,9 @@ ipcMain.on(Channels.runServerInstall, async (event) => {
     });
 
     palserverUpdate.on('exit', async () => {
-      await Promise.all([
-        loadSavedTemplate(path.join(SERVER_TEMPLATE_PATH, 'Pal/Saved')),
-        loadUE4SSTemplate(
-          path.join(SERVER_TEMPLATE_PATH, 'Pal/Binaries/Win64'),
-        ),
-        loadPalguardTemplate(
-          path.join(SERVER_TEMPLATE_PATH, 'Pal/Binaries/Win64'),
-        ),
-      ]);
+      // Palworld 1.0 changed core game systems. Third-party loaders must only
+      // be installed after their authors explicitly confirm compatibility.
+      await loadSavedTemplate(path.join(SERVER_TEMPLATE_PATH, 'Pal/Saved'));
       event.reply(Channels.runServerInstallReply.DONE);
     });
   }

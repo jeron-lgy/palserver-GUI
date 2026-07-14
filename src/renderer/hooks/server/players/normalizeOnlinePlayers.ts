@@ -1,5 +1,6 @@
 export type OnlinePlayer = {
   name: string;
+  accountName?: string;
   playerId: string;
   userId: string;
   ip: string;
@@ -7,6 +8,7 @@ export type OnlinePlayer = {
   location_x: number;
   location_y: number;
   level: number;
+  building_count?: number;
 };
 
 export type RawOnlinePlayer = Omit<OnlinePlayer, 'ip'> & {
