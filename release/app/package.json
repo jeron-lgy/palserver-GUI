@@ -6,6 +6,7 @@
     "name": "Dalufishe"
   },
   "main": "./dist/main/main.js",
+  "dependencies": {},
   "scripts": {
     "rebuild": "node -r ts-node/register ../../.erb/scripts/electron-rebuild.js",
     "postinstall": "npm run rebuild && npm run link-modules",

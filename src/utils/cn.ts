@@ -1,6 +1,6 @@
-import { twMerge } from 'tailwind-merge';
+import { ClassNameValue, twMerge } from 'tailwind-merge';
 
-const cn = (...args) => {
+const cn = (...args: ClassNameValue[]) => {
   return twMerge(...args);
 };
 

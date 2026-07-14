@@ -2,14 +2,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
 import { isRunningServersAction } from './isRunningServers.action';
 import _ from 'lodash';
+import { RunningServer } from './isRunningServers.types';
 
 const useIsRunningServers = () => {
   const dispatch = useDispatch();
 
-  const isRunningServers = useSelector<
-    RootState,
-    { serverId: string; processId: number; queryPort: number }[]
-  >((state) => state.isRunningServers);
+  const isRunningServers = useSelector<RootState, RunningServer[]>(
+    (state) => state.isRunningServers ?? [],
+  );
 
   const addIsRunningServers = (
     serverId: string,

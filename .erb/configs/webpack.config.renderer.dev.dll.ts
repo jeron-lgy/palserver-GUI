@@ -31,7 +31,13 @@ const configuration: webpack.Configuration = {
   module: require('./webpack.config.renderer.dev').default.module,
 
   entry: {
-    renderer: Object.keys(dependencies || {}),
+    // `firebase` only exposes subpath entry points such as `firebase/app` and
+    // `firebase/firestore`; its package root cannot be used as a DLL entry.
+    // The local `palserver-gui` self-reference is application code rather than
+    // a renderer dependency and must not be pre-bundled either.
+    renderer: Object.keys(dependencies || {}).filter(
+      (dependency) => !['firebase', 'palserver-gui'].includes(dependency),
+    ),
   },
 
   output: {

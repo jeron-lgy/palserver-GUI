@@ -45,7 +45,7 @@ export default function GiveExpToPlayer({
               max={400000}
               value={[exp]}
               onValueChange={(v) => {
-                setExp(v);
+                setExp(v[0] ?? 0);
               }}
             />
           </div>

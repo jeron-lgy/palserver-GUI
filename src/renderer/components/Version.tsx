@@ -91,12 +91,16 @@ export default function Version() {
             src={`${SERVER_URL}/static/ads/${language}.png`}
             alt=""
             className="w-full h-full"
-            onLoad={(e) =>
-              (e.target.parentElement.style.display = 'block')
-            }
-            onError={(e) =>
-              (e.target.parentElement.style.display = 'none')
-            }
+            onLoad={(event) => {
+              if (event.currentTarget.parentElement) {
+                event.currentTarget.parentElement.style.display = 'block';
+              }
+            }}
+            onError={(event) => {
+              if (event.currentTarget.parentElement) {
+                event.currentTarget.parentElement.style.display = 'none';
+              }
+            }}
           />
         </div>
       </div>

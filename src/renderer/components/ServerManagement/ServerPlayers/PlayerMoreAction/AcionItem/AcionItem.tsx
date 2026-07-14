@@ -16,7 +16,7 @@ export default function ActionItem({
   color?: string;
   onButtonClick?: any;
   hasInput?: boolean;
-  inputDefaultValue: number;
+  inputDefaultValue?: number;
 }) {
   const [inputValue, setInputValue] = useState(inputDefaultValue || 1);
 

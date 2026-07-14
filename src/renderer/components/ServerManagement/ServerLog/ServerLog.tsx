@@ -5,7 +5,7 @@ import useTranslation from '../../../hooks/translation/useTranslation';
 import { AlertDialog, TextField, Theme } from '@radix-ui/themes';
 import Boardcastbar from './Boardcastbar/Boardcastbar';
 
-const logSheet = [
+const logSheet: [string | RegExp, string][] = [
   ['(chat)', ''],
   ['[info]', ''],
   [/\/adminpassword .+/gu, '/adminpassword ***'],
@@ -19,8 +19,11 @@ const logSheet = [
 const applySheet = (log: string) => {
   let result = log;
 
-  logSheet.forEach((sheet) => {
-    result = result.replaceAll(sheet[0], sheet[1]);
+  logSheet.forEach(([searchValue, replacement]) => {
+    result =
+      typeof searchValue === 'string'
+        ? result.replaceAll(searchValue, replacement)
+        : result.replace(searchValue, replacement);
   });
 
   return result;

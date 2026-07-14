@@ -38,7 +38,10 @@
     "start:main": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
     "start:preload": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.preload.dev.ts",
     "start:renderer": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts",
-    "test": "jest"
+    "test": "jest",
+    "test:ci": "jest --runInBand",
+    "typecheck": "tsc --noEmit --pretty false",
+    "check": "npm run typecheck && npm run test:ci && npm run build"
   },
   "browserslist": [],
   "prettier": {
@@ -82,6 +85,9 @@
     "testPathIgnorePatterns": [
       "release/app/dist",
       ".erb/dll"
+    ],
+    "modulePathIgnorePatterns": [
+      "<rootDir>/release/app"
     ],
     "transform": {
       "\\.(ts|tsx|js|jsx)$": "ts-jest"
@@ -265,10 +271,11 @@
   "collective": {
     "url": "https://opencollective.com/electron-react-boilerplate-594"
   },
-  "devEngines": {
-    "node": ">=14.x",
-    "npm": ">=7.x"
+  "engines": {
+    "node": ">=20 <21",
+    "npm": ">=10"
   },
+  "packageManager": "npm@10.8.2",
   "electronmon": {
     "patterns": [
       "!**/**",

@@ -5,7 +5,15 @@ import { isBoolean } from 'lodash';
 import useTranslation from '../../../hooks/translation/useTranslation';
 import { worldSettingsOptions } from '../settings';
 
-function WorldSettingsItem({ id, worldSettings, setWorldSettings }) {
+function WorldSettingsItem({
+  id,
+  worldSettings,
+  setWorldSettings,
+}: {
+  id: string;
+  worldSettings: Record<string, any>;
+  setWorldSettings: (settings: Record<string, any>) => void;
+}) {
   const { t } = useTranslation();
 
   return (
@@ -85,8 +93,8 @@ function WorldSettingsItem({ id, worldSettings, setWorldSettings }) {
           <Select.Trigger />
           <Select.Content>
             <Select.Group>
-              {worldSettingsOptions[id].range.map((option) => (
-                <Select.Item value={option}>
+              {worldSettingsOptions[id].range.map((option: string | number) => (
+                <Select.Item key={String(option)} value={String(option)}>
                   {worldSettingsOptions[id]?.type === 'options' &&
                   worldSettingsOptions[id]?.noTranslate
                     ? option

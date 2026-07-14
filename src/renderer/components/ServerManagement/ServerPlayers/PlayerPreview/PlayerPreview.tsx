@@ -27,6 +27,15 @@ export default function PlayerPreview({
   const players = useServerOnlinePlayers(selectedServerInstance);
   const player = players[playerIndex] || {};
   const playerImages = useAllServerIcons();
+  const playerIp = player.ip || '';
+  const playerIpParts = playerIp.split('.');
+  const maskedPlayerIp =
+    playerIpParts.length === 4
+      ? `${playerIpParts[0]}.${playerIpParts[1].replaceAll(
+          /\d+/gu,
+          '*',
+        )}.${playerIpParts[2].replaceAll(/\d+/gu, '*')}.${playerIpParts[3]}`
+      : playerIp;
 
   // eslint-disable-next-line no-use-before-define
   const location = getInGameLocation(player.location_x, player.location_y);
@@ -99,13 +108,7 @@ export default function PlayerPreview({
                   }}
                   title={t('PublicIP')}
                 >
-                  {!showPlayerSteamId
-                    ? `${player.ip.split('.')[0]}.${player.ip
-                        .split('.')[1]
-                        .replaceAll(/\d+/gu, '*')}.${player.ip
-                        .split('.')[2]
-                        .replaceAll(/\d+/gu, '*')}.${player.ip.split('.')[3]}`
-                    : player.ip}
+                  {!showPlayerSteamId ? maskedPlayerIp : playerIp}
                 </span>{' '}
                 .{' '}
                 <span className="cursor-pointer" title={t('PlayerLocation')}>

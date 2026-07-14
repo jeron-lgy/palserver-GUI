@@ -1,7 +1,10 @@
-import { IsRunningServersAction } from './isRunningServers.types';
+import {
+  IsRunningServersAction,
+  RunningServer,
+} from './isRunningServers.types';
 
 export const isRunningServersAction = (
-  data: { serverId: string; processId: number }[],
+  data: RunningServer[],
 ): IsRunningServersAction => {
   return {
     type: 'set_is_running_servers',

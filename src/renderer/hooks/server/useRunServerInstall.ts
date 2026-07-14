@@ -57,7 +57,7 @@ const useRunServerInstall = () => {
     }
   }, [serverEngineHasInstall, latestGameVersion]);
 
-  return [serverEngineHasInstall, installMessage];
+  return [serverEngineHasInstall, installMessage] as const;
 };
 
 export default useRunServerInstall;

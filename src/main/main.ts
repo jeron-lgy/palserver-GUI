@@ -9,7 +9,14 @@
  * `./src/main.js` using webpack. This gives us some performance wins.
  */
 import path from 'path';
-import { app, BrowserWindow, shell, ipcMain, dialog } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  shell,
+  ipcMain,
+  dialog,
+  type OpenDialogOptions,
+} from 'electron';
 import { autoUpdater } from 'electron-updater';
 import log from 'electron-log';
 import MenuBuilder from './menu';
@@ -19,6 +26,13 @@ import { resolveHtmlPath } from './util';
 import './ipcs/index';
 // servers
 import './server/server-online-map/server';
+
+if (process.env.NODE_ENV === 'development') {
+  app.setPath(
+    'userData',
+    path.join(app.getPath('appData'), 'palserver-gui-dev'),
+  );
+}
 
 process.setMaxListeners(0);
 
@@ -104,7 +118,7 @@ const createWindow = async () => {
     }
   });
 
-  mainWindow.on('closed', function (e) {
+  mainWindow.on('closed', function () {
     mainWindow = null;
   });
 
@@ -148,11 +162,12 @@ app
   .catch(console.log);
 
 ipcMain.handle('selectDir', async () => {
-  const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
-    properties: ['openDirectory'],
-  });
+  const options: OpenDialogOptions = { properties: ['openDirectory'] };
+  const { canceled, filePaths } = mainWindow
+    ? await dialog.showOpenDialog(mainWindow, options)
+    : await dialog.showOpenDialog(options);
   if (canceled) {
-    return;
+    return undefined;
   }
   return filePaths[0];
 });

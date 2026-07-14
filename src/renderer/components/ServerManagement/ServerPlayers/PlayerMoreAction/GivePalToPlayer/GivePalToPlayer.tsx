@@ -14,16 +14,20 @@ import Channels from '../../../../../../main/ipcs/channels';
 import useSelectedServerInstance from '../../../../../redux/selectedServerInstance/useSelectedServerInstance';
 import formatLocale from '../../../../../utils/formatLocale';
 
-const gamePals = {};
+type GamePal = { id: string; name: string; image: string };
 
-for (let key in gamePalsOrigin) {
-  gamePals[key] = gamePalsOrigin[key];
-  gamePals['BOSS_' + key] = {
-    id: 'BOSS_' + key,
-    name: gamePalsOrigin[key].name,
-    image: gamePalsOrigin[key].image,
-  };
-}
+const gamePals: Record<string, GamePal> = {};
+
+Object.entries(gamePalsOrigin as Record<string, GamePal>).forEach(
+  ([key, pal]) => {
+    gamePals[key] = pal;
+    gamePals[`BOSS_${key}`] = {
+      id: `BOSS_${key}`,
+      name: pal.name,
+      image: pal.image,
+    };
+  },
+);
 
 export default function GivePalToPlayer({
   actionType,

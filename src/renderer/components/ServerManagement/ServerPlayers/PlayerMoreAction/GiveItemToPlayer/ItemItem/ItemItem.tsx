@@ -5,7 +5,7 @@ import useTranslation from '../../../../../../hooks/translation/useTranslation';
 import { useHover } from '../../../../../../hooks/useHover';
 
 export default function ItemItem(props: {
-  item: { id: string; name: string; image: string };
+  item: { id: string; name: string; image?: string };
   amount: number;
   onAmountChange: (v: number) => void;
 }) {
@@ -41,7 +41,7 @@ export default function ItemItem(props: {
         <img
           className="w-12 h-12"
           loading="lazy"
-          src={props.item.image}
+          src={props.item.image || ''}
           alt=""
         />
         <span className="ml-3 select-text">{t(props.item.id)}</span>

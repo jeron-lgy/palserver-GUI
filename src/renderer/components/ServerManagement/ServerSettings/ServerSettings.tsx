@@ -177,7 +177,7 @@ export default function ServerSettings() {
         title: t('PerformanceOptimizationEnabled'),
         desciption: t('PerformanceOptimizationEnabledDesc'),
         value: serverInfo?.performanceOptimizationEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             performanceOptimizationEnabled: v,
@@ -190,7 +190,7 @@ export default function ServerSettings() {
         title: t('PerformanceMonitorEnabled'),
         desciption: t('PerformanceMonitorEnabledDesc'),
         value: serverInfo?.performanceMonitorEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             performanceMonitorEnabled: v,
@@ -202,7 +202,7 @@ export default function ServerSettings() {
         title: t('PerformanceMonitorAnimationEnabled'),
         desciption: t('PerformanceMonitorAnimationEnabledDesc'),
         value: serverInfo?.performanceMonitorAnimationEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             performanceMonitorAnimationEnabled: v,
@@ -217,7 +217,7 @@ export default function ServerSettings() {
         title: t('RCONEnabled'),
         desciption: t('RCONEnabledDesc'),
         value: worldSettings.RCONEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setWorldSettings({ ...worldSettings, RCONEnabled: v });
         },
       },
@@ -227,7 +227,7 @@ export default function ServerSettings() {
         title: t('RESTAPIEnabled'),
         desciption: t('RESTAPIEnabledDesc'),
         value: worldSettings.RESTAPIEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setWorldSettings({ ...worldSettings, RESTAPIEnabled: v });
         },
       },
@@ -238,7 +238,7 @@ export default function ServerSettings() {
         desciption: t('PublicPortDesc'),
         type: 'input',
         value: worldSettings.PublicPort,
-        onValueChange(v) {
+        onValueChange(v: string) {
           setWorldSettings({ ...worldSettings, PublicPort: v });
         },
       },
@@ -250,7 +250,7 @@ export default function ServerSettings() {
         desciption: t('RCONPortDesc'),
         type: 'input',
         value: worldSettings.RCONPort,
-        onValueChange(v) {
+        onValueChange(v: string) {
           setWorldSettings({ ...worldSettings, RCONPort: v });
         },
       },
@@ -261,7 +261,7 @@ export default function ServerSettings() {
         desciption: t('RESTAPIPortDesc'),
         type: 'input',
         value: worldSettings.RESTAPIPort,
-        onValueChange(v) {
+        onValueChange(v: string) {
           setWorldSettings({ ...worldSettings, RESTAPIPort: v });
         },
       },
@@ -272,7 +272,7 @@ export default function ServerSettings() {
         desciption: t('OpenToCommunityDesc'),
 
         value: serverInfo?.openToCommunity,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             openToCommunity: v,
@@ -286,7 +286,7 @@ export default function ServerSettings() {
         title: t('ModManagementEnabled'),
         desciption: t('ModManagementEnabledDesc'),
         value: serverInfo?.modManagementEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             modManagementEnabled: v,
@@ -306,7 +306,7 @@ export default function ServerSettings() {
           </span>
         ),
         value: serverInfo?.ue4ssEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             ue4ssEnabled: v,
@@ -326,7 +326,7 @@ export default function ServerSettings() {
           </span>
         ),
         value: serverInfo?.palguardEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             palguardEnabled: v,
@@ -377,7 +377,7 @@ export default function ServerSettings() {
         desciption: t('ServerPasswordDesc'),
         type: 'input',
         value: trimWorldSettingsString(worldSettings.ServerPassword),
-        onValueChange(v) {
+        onValueChange(v: string) {
           setWorldSettings({ ...worldSettings, ServerPassword: `"${v}"` });
         },
         secure: true,
@@ -389,7 +389,7 @@ export default function ServerSettings() {
         desciption: t('AdminPasswordDesc'),
         type: 'input',
         value: trimWorldSettingsString(worldSettings.AdminPassword),
-        onValueChange(v) {
+        onValueChange(v: string) {
           setWorldSettings({ ...worldSettings, AdminPassword: `"${v}"` });
         },
         secure: true,
@@ -456,7 +456,7 @@ export default function ServerSettings() {
         title: t('UseIndependentProcess'),
         desciption: t('UseIndependentProcessDesc'),
         value: serverInfo?.UseIndependentProcess,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             UseIndependentProcess: v,
@@ -470,7 +470,7 @@ export default function ServerSettings() {
         title: t('LogEnabled'),
         desciption: t('LogEnabledDesc'),
         value: serverInfo?.LogEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             LogEnabled: v,
@@ -482,7 +482,7 @@ export default function ServerSettings() {
         title: t('OnlineMap'),
         desciption: t('OnlineMapDesc'),
         value: serverInfo?.OnlineMapEnabled,
-        onValueChange(v) {
+        onValueChange(v: boolean) {
           setServerInfo({
             ...serverInfo!,
             OnlineMapEnabled: v,

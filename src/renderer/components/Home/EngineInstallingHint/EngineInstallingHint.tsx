@@ -3,7 +3,11 @@ import React from 'react';
 import useTranslation from '../../../hooks/translation/useTranslation';
 import { LuServer } from 'react-icons/lu';
 
-export default function EngineInstallingHint({ installMessage }) {
+export default function EngineInstallingHint({
+  installMessage,
+}: {
+  installMessage: string;
+}) {
   const { t } = useTranslation();
 
   return (

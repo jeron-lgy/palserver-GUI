@@ -1,13 +1,15 @@
-import { IsRunningServersAction } from './isRunningServers.types';
+import { RunningServer } from './isRunningServers.types';
+import { AnyAction } from 'redux';
 
 export const isRunningServers = (
-  prevSate: { serverId: string; processId: number }[] = [],
-  action: IsRunningServersAction,
+  prevSate: RunningServer[] | undefined,
+  action: AnyAction,
 ) => {
-  let newState = prevSate;
+  const currentState = prevSate ?? [];
+  let newState = currentState;
   if (action.type === 'set_is_running_servers') {
     newState = action.payload;
     return newState;
   }
-  return prevSate;
+  return currentState;
 };

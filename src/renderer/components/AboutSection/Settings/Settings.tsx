@@ -1,5 +1,5 @@
 import { AlertDialog, Button, Flex, Select } from '@radix-ui/themes';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { MdCoffee, MdSettings } from 'react-icons/md';
 import useTranslation from '../../../hooks/translation/useTranslation';
 import _ from 'lodash';
@@ -112,7 +112,7 @@ export default function Settings() {
           {/* 選項 */}
           <div className="my-6">
             {_.map(settings, (option, key) => (
-              <SettingsItem {...option} />
+              <SettingsItem key={key} {...option} />
             ))}
           </div>
 
@@ -172,17 +172,29 @@ export default function Settings() {
   );
 }
 
+type SettingsItemProps = {
+  title: ReactNode;
+  description: ReactNode;
+  value?: string;
+  onValueChange?: (value: any) => void;
+  options?: ReactNode[];
+  type?: string;
+  values?: string[];
+  buttonText?: ReactNode;
+  onButtonClick?: () => void;
+};
+
 const SettingsItem = ({
   title,
   description,
   value,
   onValueChange,
-  options,
+  options = [],
   type,
-  values,
+  values = [],
   buttonText,
   onButtonClick,
-}: any) => {
+}: SettingsItemProps) => {
   return (
     <div className="mb-3 flex items-center justify-between">
       <div className="flex flex-col w-[80%]">

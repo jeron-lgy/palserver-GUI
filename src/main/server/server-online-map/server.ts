@@ -6,7 +6,7 @@ import getWorldSettingsByServerId from '../../services/worldSettings/getWorldSet
 import trimWorldSettingsString from '../../../utils/trimWorldSettingsString';
 
 const app = express();
-const port = 3434;
+const port = process.env.NODE_ENV === 'development' ? 3435 : 3434;
 
 app.use(express.static(path.join(ENGINE_PATH, 'server-online-map', 'public')));
 

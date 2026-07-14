@@ -38,7 +38,7 @@ export default function PakLogicMods() {
           <div className="w-full h-[calc(100vh-164px)]">
             <div className="flex flex-row gap-2 flex-wrap py-2">
               {pakLogicMods
-                ?.sort((a, b) => b.isDirectory - a.isDirectory)
+                ?.sort((a, b) => Number(b.isDirectory) - Number(a.isDirectory))
                 ?.map((mod, i) => <PakLogicModsItem key={i} {...mod} />)}
             </div>
           </div>

@@ -205,6 +205,10 @@ const startServer = async (
 
   const processId = palserverStream.pid;
 
+  if (typeof processId !== 'number') {
+    throw new Error('Palserver process started without a process ID');
+  }
+
   // ps_tree(processId, (err, children) => {
   //   const childProcessId = children[0].PID;
   // });

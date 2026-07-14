@@ -6,7 +6,7 @@ const useServerEngineVersion = () => {
     0,
   );
 
-  return [serverEngineVersion, setServerEngineVersion];
+  return [serverEngineVersion, setServerEngineVersion] as const;
 };
 
 export default useServerEngineVersion;

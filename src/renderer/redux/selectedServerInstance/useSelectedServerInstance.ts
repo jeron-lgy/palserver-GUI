@@ -5,7 +5,7 @@ import { selectedServerInstanceAction } from './selectedServerInstance.action';
 const useSelectedServerInstance = () => {
   const dispatch = useDispatch();
   const selectedServerInstance = useSelector<RootState, string>(
-    (state) => state.selectedServerInstance,
+    (state) => state.selectedServerInstance ?? '',
   );
   const setSelectedServerInstance = (v: string) => {
     dispatch(selectedServerInstanceAction(v));
